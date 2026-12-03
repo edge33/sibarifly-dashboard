@@ -3,6 +3,16 @@
 Release Please maintains this file from Conventional Commits merged into `main`.
 Breaking changes and database deployment requirements must be described in release PRs.
 
+## [1.4.3](https://github.com/edge33/sibarifly-dashboard/compare/v1.4.2...v1.4.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @fastify/static to v11 ([#152](https://github.com/edge33/sibarifly-dashboard/issues/152)) ([136473d](https://github.com/edge33/sibarifly-dashboard/commit/136473dd60c9ba2df836807365377c66611a5522))
+* **deps:** update dependency @hookform/resolvers to v7.0.10 ([#156](https://github.com/edge33/sibarifly-dashboard/issues/156)) ([d64a3a7](https://github.com/edge33/sibarifly-dashboard/commit/d64a3a7b4b02bcec6378eeb796b610338fccf719))
+* **deps:** update dependency axios to v1.22.0 ([#164](https://github.com/edge33/sibarifly-dashboard/issues/164)) ([e294098](https://github.com/edge33/sibarifly-dashboard/commit/e2940986e79df4c2a9159c17c11e2f4f2c855657))
+* **deps:** update node.js to v26.14.0 ([#159](https://github.com/edge33/sibarifly-dashboard/issues/159)) ([73dd1de](https://github.com/edge33/sibarifly-dashboard/commit/73dd1de097d86fcfe3254529da1789d42d0f21d5))
+
 ## [1.4.2](https://github.com/edge33/sibarifly-dashboard/compare/v1.4.1...v1.4.2) (2026-11-27)
 
 
