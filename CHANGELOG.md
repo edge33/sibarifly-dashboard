@@ -3,6 +3,15 @@
 Release Please maintains this file from Conventional Commits merged into `main`.
 Breaking changes and database deployment requirements must be described in release PRs.
 
+## [1.4.4](https://github.com/edge33/sibarifly-dashboard/compare/v1.4.3...v1.4.4) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @fastify/type-provider-typebox to v6.3.1 ([#172](https://github.com/edge33/sibarifly-dashboard/issues/172)) ([d8a2f8f](https://github.com/edge33/sibarifly-dashboard/commit/d8a2f8faa60b978a5122560ed30e69efd3ad51e5))
+* **deps:** update dependency @hookform/resolvers to v7.0.13 ([#181](https://github.com/edge33/sibarifly-dashboard/issues/181)) ([2190338](https://github.com/edge33/sibarifly-dashboard/commit/2190338fdea21d994b6e2b348b0c5856df3ba01e))
+* **deps:** update node.js to v26.15.0 ([#183](https://github.com/edge33/sibarifly-dashboard/issues/183)) ([d587d40](https://github.com/edge33/sibarifly-dashboard/commit/d587d408cdd2f074654ca6b2fb983e2100af1549))
+
 ## [1.4.3](https://github.com/edge33/sibarifly-dashboard/compare/v1.4.2...v1.4.3) (2026-12-07)
 
 
