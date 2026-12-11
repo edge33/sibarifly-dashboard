@@ -237,7 +237,7 @@ importers:
     devDependencies:
       '@fastify/swagger':
         specifier: ^9.9.2
-        version: 9.9.6
+        version: 9.10.0
       '@fastify/swagger-ui':
         specifier: ^6.1.2
         version: 6.1.5
@@ -511,8 +511,8 @@ packages:
   '@fastify/swagger-ui@6.1.5':
     resolution: {integrity: sha512-OZaIUEbuAO6rb7+j80rie/FppKmT0xlLxjBVjCaTuu3JLEnhqKxycTCPkZxH3jiVA8jLDzTrENVaANUQX/y94w==}
 
-  '@fastify/swagger@9.9.6':
-    resolution: {integrity: sha512-VfQHBrB7RzzrrVK6ndXu6mQG4Peh+DW/TNb340r2TiRewsA0ZVwga0J/ubahMfcPgmK1VJ0Wtp7cUFZvMFn77w==}
+  '@fastify/swagger@9.10.0':
+    resolution: {integrity: sha512-29BHpYYAApaxRmdi/yFFmVNihO//RpNl2OkJmkAKsThioo/j4E110DwWDCzje75NlHS/n0YsbnJt7boJfJG4dA==}
 
   '@fastify/type-provider-typebox@6.3.1':
     resolution: {integrity: sha512-N6GDSWcEMiTaqrVRazowVNQ5p/O8kmk/03sHWSytZk7UTt9llxAclFjlSV1q0fl75MjiZ/nL1lEkkxkvvGvecg==}
@@ -2549,7 +2549,7 @@ snapshots:
       rfdc: 1.4.1
       yaml: 2.9.1
 
-  '@fastify/swagger@9.9.6':
+  '@fastify/swagger@9.10.0':
     dependencies:
       fastify-plugin: 6.0.1
       json-schema-resolver: 3.0.0
