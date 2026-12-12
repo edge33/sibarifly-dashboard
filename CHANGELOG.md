@@ -3,6 +3,13 @@
 Release Please maintains this file from Conventional Commits merged into `main`.
 Breaking changes and database deployment requirements must be described in release PRs.
 
+## [1.4.5](https://github.com/edge33/sibarifly-dashboard/compare/v1.4.4...v1.4.5) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update dependency fastify to v5.12.9 ([#188](https://github.com/edge33/sibarifly-dashboard/issues/188)) ([82da2d0](https://github.com/edge33/sibarifly-dashboard/commit/82da2d0263c32c4a25eb6d36271859d459ba149a))
+
 ## [1.4.4](https://github.com/edge33/sibarifly-dashboard/compare/v1.4.3...v1.4.4) (2026-12-10)
 
 
