@@ -47,7 +47,7 @@ steps:
     args: [-ec, "./node_modules/.bin/prisma migrate deploy"]
 
   - id: deploy
-    name: gcr.io/google.com/cloudsdktool/google-cloud-cli:slim@sha256:9ea7d034f124a8e54ea5559c89ab5e52be90f6a219299effbfafa25d5928d24d
+    name: gcr.io/google.com/cloudsdktool/google-cloud-cli:slim@sha256:8f5ab4cdac9d711ebcd3c85a89a9b01d2089dbc685b98438716960a6aeea1354
     entrypoint: bash
     env:
       - IMAGE=gcr.io/$PROJECT_ID/github.com/edge33/sibarifly-dashboard:$TAG_NAME
