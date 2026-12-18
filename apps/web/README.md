@@ -54,7 +54,3 @@ directives are unnecessary. Keep renders pure and use reactive subscriptions
 Tailwind CSS 4 uses `@tailwindcss/vite`. The stylesheet explicitly loads the
 existing JavaScript theme and Flowbite sources, with class-based dark mode.
 Tailwind 4 requires Safari 16.4+, Chrome 111+, or Firefox 128+.
-
-The override in the root `pnpm-workspace.yaml` keeps transitive YAML 2 dependencies
-on patched versions for GHSA-48c2-rrv3-qjmp. Revisit it when upstream dependencies
-no longer resolve vulnerable versions.
