@@ -3,6 +3,18 @@
 Release Please maintains this file from Conventional Commits merged into `main`.
 Breaking changes and database deployment requirements must be described in release PRs.
 
+## [1.4.5](https://github.com/edge33/sibarifly-dashboard/compare/v1.4.4...v1.4.5) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @fastify/cookie to v11.1.6 ([#201](https://github.com/edge33/sibarifly-dashboard/issues/201)) ([5d87ae9](https://github.com/edge33/sibarifly-dashboard/commit/5d87ae90d74d7a3a4b4391f71d14096509709933))
+* **deps:** update dependency @hookform/resolvers to v7.0.22 ([#192](https://github.com/edge33/sibarifly-dashboard/issues/192)) ([74ed765](https://github.com/edge33/sibarifly-dashboard/commit/74ed765da9cf22f8ab9f8b298b47cd25301386ca))
+* **deps:** update dependency fastify to v5.12.10 ([#199](https://github.com/edge33/sibarifly-dashboard/issues/199)) ([f88e790](https://github.com/edge33/sibarifly-dashboard/commit/f88e7907827397f9cc19e814ca638db3f70db30a))
+* **deps:** update dependency fastify to v5.12.9 ([#188](https://github.com/edge33/sibarifly-dashboard/issues/188)) ([82da2d0](https://github.com/edge33/sibarifly-dashboard/commit/82da2d0263c32c4a25eb6d36271859d459ba149a))
+* **deps:** update dependency react-router-dom to v7.18.8 ([#202](https://github.com/edge33/sibarifly-dashboard/issues/202)) ([19a40f9](https://github.com/edge33/sibarifly-dashboard/commit/19a40f995178a077cdc0cc8610873f8667c7f590))
+* **deps:** update node.js to v26.15.1 ([#208](https://github.com/edge33/sibarifly-dashboard/issues/208)) ([64b75fd](https://github.com/edge33/sibarifly-dashboard/commit/64b75fd738aa3e19e89be6930958979f4892108b))
+
 ## [1.4.4](https://github.com/edge33/sibarifly-dashboard/compare/v1.4.3...v1.4.4) (2026-12-10)
 
 
