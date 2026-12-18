@@ -182,7 +182,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  rollup@>=4.0.0 <4.59.0: ^4.59.0
+  rollup@>=4.0.0 <4.59.0: ^5.0.0
   yaml@>=2.0.0 <2.8.3: ^2.8.3
 
 importers:
