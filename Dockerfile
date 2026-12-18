@@ -1,6 +1,6 @@
 FROM node:26.15.1-slim@sha256:733cc443cf6497f7bbaa3e522c0367f36a806b53713eae68cbc28bfbc5e8849b AS base
 RUN apt-get update && apt-get install -y openssl
-RUN npm install -g pnpm@12.29.0
+RUN npm install -g pnpm@12.30.1
 
 FROM base AS prod-deps
 WORKDIR /app
