@@ -8,6 +8,7 @@
   ],
   "enabledManagers": [
     "npm",
+    "nvm",
     "dockerfile",
     "docker-compose",
     "github-actions",
@@ -32,6 +33,10 @@
   ],
   "packageRules": [
     {
+      "matchPackageNames": ["*"],
+      "semanticCommitType": "chore"
+    },
+    {
       "matchManagers": ["docker-compose"],
       "matchPackageNames": ["sibarifly-dashboard-api"],
       "enabled": false
@@ -46,8 +51,19 @@
       "semanticCommitType": "fix"
     },
     {
+      "matchDepNames": ["node"],
+      "semanticCommitType": "fix"
+    },
+    {
       "matchPackageNames": ["pnpm"],
       "groupName": "pnpm",
+      "semanticCommitType": "chore"
+    },
+    {
+      "matchPackageNames": ["@biomejs/biome"],
+      "groupName": "Biome",
+      "groupSlug": "biome",
+      "separateMajorMinor": false,
       "semanticCommitType": "chore"
     }
   ]
