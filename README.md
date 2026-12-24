@@ -89,12 +89,6 @@ points to the new contract. Applying the migration locally advances this
 reference so the next migration starts from the correct schema. CI leaves it
 unchanged. The old `apps/api/prisma/migrations` SQL is historical only.
 
-## Database integration test
-
-Set `TEST_DATABASE_URL` to a migrated disposable PostgreSQL database to include
-the event persistence test in `pnpm test:coverage`. The test inserts two rows.
-PR checks run it against a fresh PostgreSQL service.
-
 ## Commands
 
 ```sh
