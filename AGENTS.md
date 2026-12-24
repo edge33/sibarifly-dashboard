@@ -48,10 +48,14 @@ pnpm prisma-migrate   # Apply committed migrations to the configured database
 - Prisma config uses Node's native environment-file loading. A missing `.env`
   must remain valid for container builds and externally supplied deployment
   variables. Preserve `DIRECT_URL` preference over `DATABASE_URL`.
-- Edit `apps/api/prisma/schema.prisma` and add migrations in
-  `apps/api/migrations` when changing the
-  database schema. Do not rewrite previously applied migrations or edit generated
-  Prisma files. Run migrations against a disposable local database for validation.
+- For Prisma 8 schema changes, edit `apps/api/prisma/schema.prisma`, run
+  `pnpm prisma-generate`, then plan a migration with
+  `pnpm --dir apps/api exec prisma migration plan --name <name>`.
+  Review the plan, run `pnpm prisma-migrate` against a disposable local database
+  and verify it with `pnpm --dir apps/api exec prisma db verify`.
+- Commit the schema, emitted contract in `apps/api/src/prisma` and changes under
+  `apps/api/migrations`, including the updated `app/refs/db.json`. Do not edit
+  generated Prisma files or rewrite applied migrations.
 
 ## Packaging and verification
 

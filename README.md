@@ -21,10 +21,11 @@ cp apps/web/.env.sample apps/web/.env
 ```
 
 Configure the API environment file with your PostgreSQL connection, JWT secrets,
-and admin password. To start a local database, use
-`docker compose -f docker-compose-test.yml up -d db`.
+and admin password. The API uses `DATABASE_URL`. The Prisma CLI prefers
+`DIRECT_URL` when set. Check that both point to your local database.
 
 ```sh
+docker compose -f docker-compose-test.yml up -d --wait db
 pnpm prisma-generate
 pnpm prisma-migrate
 pnpm dev:all
@@ -34,37 +35,7 @@ Open <http://localhost:3000>. The UI uses `VITE_API_URL=/api` and proxies API
 requests to port 8000. API documentation is available at
 <http://localhost:8000/docs/> in development.
 
-## Local PostgreSQL volumes
-
-Both Compose files use the `db19` volume mounted at `/var/lib/postgresql`.
-An older `db` volume stays intact but Compose will start with an empty database
-on the new volume. If you need existing records, restore a logical backup from
-the previous PostgreSQL version into the empty database **before** running
-`pnpm prisma-migrate`. Follow the existing database rollout below. Keep the
-original volume until you have verified the restored records.
-
-## Prisma 8 rollout
-
-For an **empty database**, run the local development commands above. For an
-**existing Prisma 7 database**, complete the following steps once per environment
-before its first Prisma 8 deployment. The development build runs on merge to
-main, so prepare that database before merging.
-
-1. Back up the database and apply any pending migrations from the previous
-   Prisma 7 release using that release's `pnpm prisma-migrate`.
-2. From this baseline revision, install dependencies and run `pnpm prisma-generate`.
-   Confirm the target database. The CLI prefers `DIRECT_URL` over `DATABASE_URL`
-   in the API environment. The running API uses `DATABASE_URL`.
-3. Run the following from the workspace root. Stop on schema mismatches.
-   The migration should report no operations on the signed database.
-
-```sh
-pnpm --dir apps/api exec prisma db sign --no-advance-ref
-pnpm prisma-migrate
-pnpm --dir apps/api exec prisma db verify
-```
-
-## Subsequent schema changes
+## Prisma 8 schema changes
 
 Start with a disposable local database that has all committed migrations
 applied. Confirm that `DIRECT_URL` (or `DATABASE_URL` if unset) points to it.
@@ -86,8 +57,8 @@ pnpm --dir apps/api exec prisma db verify
 Commit the schema, the contract in `apps/api/src/prisma`, and the changes in
 `apps/api/migrations` together. Check that `apps/api/migrations/app/refs/db.json`
 points to the new contract. Applying the migration locally advances this
-reference so the next migration starts from the correct schema. CI leaves it
-unchanged. The old `apps/api/prisma/migrations` SQL is historical only.
+reference so the next migration starts from the correct schema. Cloud Build uses
+`prisma db migrate --no-advance-ref` to leave the checked-in reference unchanged.
 
 ## Commands
 
