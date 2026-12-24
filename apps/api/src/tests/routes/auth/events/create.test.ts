@@ -4,7 +4,7 @@ import fastify from 'fastify';
 import create from '../../../../routes/events/create.ts';
 
 describe('create', () => {
-  it('should create an event', async (t) => {
+  it('should create an event without forwarding the supplied id or unknown fields', async (t) => {
     const capturedCreate = t.mock.fn(() => Promise.resolve({ id: 1 }));
     const app = fastify();
     const store = { create: capturedCreate };
@@ -29,7 +29,7 @@ describe('create', () => {
       method: 'POST',
       url: '/',
       headers: { 'content-type': 'application/json' },
-      payload
+      payload: { ...payload, id: 99, extra: 'ignored' }
     });
 
     const args = capturedCreate.mock.calls[0].arguments[0];

@@ -1,13 +1,13 @@
 import type { FastifyInstance } from 'fastify';
-import { Event, type EventType, HttpError } from '../../types/index.ts';
+import { CreateEvent, type CreateEventType, HttpError } from '../../types/index.ts';
 
 export default async (app: FastifyInstance) => {
-  app.post<{ Body: EventType }>(
+  app.post<{ Body: CreateEventType }>(
     '/',
     {
       schema: {
         tags: ['Events'],
-        body: Event,
+        body: CreateEvent,
         response: {
           '500': HttpError
         }

@@ -4,7 +4,7 @@ import type { FastifyPluginAsync } from 'fastify';
 import fp from 'fastify-plugin';
 import type { Contract } from '../prisma/contract.d.ts';
 import contractJson from '../prisma/contract.json' with { type: 'json' };
-import type { EventType } from '../types/index.ts';
+import type { CreateEventType } from '../types/index.ts';
 
 function eventStore(url: string) {
   const db = postgres({ contract: contractFromJson<Contract>(contractJson), url });
@@ -12,34 +12,8 @@ function eventStore(url: string) {
   return {
     db,
     events: {
-      create({
-        dateTime,
-        aircraftModel,
-        aircraftRegistration,
-        aircraftType,
-        departure,
-        destination,
-        emailAddress,
-        eventType,
-        mobilePhone,
-        paxNumber,
-        pilotInCommand,
-        firstOfficer
-      }: EventType) {
-        return events.create({
-          dateTime: new Date(dateTime),
-          aircraftModel,
-          aircraftRegistration,
-          aircraftType,
-          departure,
-          destination,
-          emailAddress,
-          eventType,
-          mobilePhone,
-          paxNumber,
-          pilotInCommand,
-          firstOfficer
-        });
+      create({ dateTime, ...data }: CreateEventType) {
+        return events.create({ ...data, dateTime: new Date(dateTime) });
       },
       find(id: number) {
         return events.whereUnique({ id }).first();
