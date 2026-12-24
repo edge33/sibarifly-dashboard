@@ -64,12 +64,32 @@ pnpm prisma-migrate
 pnpm --dir apps/api exec prisma db verify
 ```
 
-For subsequent changes to the native Prisma 8 schema, edit
-`apps/api/prisma/schema.prisma`, run
-`pnpm prisma-generate`, then run
-`pnpm --dir apps/api exec prisma migration plan --name <name>`.
-Review and commit the contract in `apps/api/src/prisma` and migration files in
-`apps/api/migrations`. The old `apps/api/prisma/migrations` SQL is historical only.
+## Subsequent schema changes
+
+Start with a disposable local database that has all committed migrations
+applied. Confirm that `DIRECT_URL` (or `DATABASE_URL` if unset) points to it.
+Edit `apps/api/prisma/schema.prisma`, then generate the contract and plan the
+migration from the workspace root. Replace `add_field` with a descriptive name.
+
+```sh
+pnpm prisma-generate
+pnpm --dir apps/api exec prisma migration plan --name add_field
+```
+
+Review the planned operations before applying them locally.
+
+```sh
+pnpm prisma-migrate
+pnpm --dir apps/api exec prisma db verify
+```
+
+Commit the schema, the contract in `apps/api/src/prisma`, and the changes in
+`apps/api/migrations` together. Check that `apps/api/migrations/app/refs/db.json`
+points to the new contract. Applying the migration locally advances this
+reference so the next migration starts from the correct schema. CI leaves it
+unchanged. The old `apps/api/prisma/migrations` SQL is historical only.
+
+## Database integration test
 
 Set `TEST_DATABASE_URL` to a migrated disposable PostgreSQL database to include
 the event persistence test in `pnpm test:coverage`. The test inserts two rows.
