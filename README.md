@@ -24,9 +24,6 @@ Configure the API environment file with your PostgreSQL connection, JWT secrets,
 and admin password. The API uses `DATABASE_URL`. The Prisma CLI prefers
 `DIRECT_URL` when set. Check that both point to your local database.
 
-**Keeping existing local records?** Before running Compose, follow the
-[volume backup steps](#local-postgresql-volumes) below.
-
 ```sh
 docker compose -f docker-compose-test.yml up -d --wait db
 pnpm prisma-generate
@@ -37,29 +34,6 @@ pnpm dev:all
 Open <http://localhost:3000>. The UI uses `VITE_API_URL=/api` and proxies API
 requests to port 8000. API documentation is available at
 <http://localhost:8000/docs/> in development.
-
-## Local PostgreSQL volumes
-
-Both Compose files mount the `db19` volume at `/var/lib/postgresql`. Switching
-volumes starts an empty database. Older setups may store records in a named
-`db` volume or an anonymous volume.
-
-Before recreating an existing container, identify its data directory and mounts.
-For a running database with the default Compose settings, run these commands
-from the repository root. Store the backup outside the repository.
-
-```sh
-docker compose exec -T db psql -U postgres -Atc 'SHOW data_directory'
-docker inspect --format '{{json .Mounts}}' "$(docker compose ps -q db)"
-backup=$(mktemp "$HOME/sibarifly-backup.XXXXXXXX")
-docker compose exec -T db pg_dump -U postgres -Fc postgres > "$backup" && echo "$backup"
-```
-
-If the old database cannot start, preserve its volume and use a matching
-PostgreSQL major version on a copy to take the backup. Restore into an empty
-`db19` database before running `pnpm prisma-migrate`. For backups predating
-the Prisma 8 baseline, first follow the [v1.4.6 rollout instructions](https://github.com/edge33/sibarifly-dashboard/blob/v1.4.6/README.md#prisma-8-rollout).
-Keep the old volume until you have verified the restored records.
 
 ## Prisma 8 schema changes
 
