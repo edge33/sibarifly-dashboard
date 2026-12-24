@@ -3,6 +3,20 @@
 Release Please maintains this file from Conventional Commits merged into `main`.
 Breaking changes and database deployment requirements must be described in release PRs.
 
+## [1.4.6](https://github.com/edge33/sibarifly-dashboard/compare/v1.4.5...v1.4.6) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @fastify/jwt to v10.2.10 ([#230](https://github.com/edge33/sibarifly-dashboard/issues/230)) ([63e6e35](https://github.com/edge33/sibarifly-dashboard/commit/63e6e3552df182bec6b4408521122e1a2d6d6a59))
+* **deps:** update dependency @hookform/resolvers to v7.0.24 ([#225](https://github.com/edge33/sibarifly-dashboard/issues/225)) ([4c8fca4](https://github.com/edge33/sibarifly-dashboard/commit/4c8fca44cff4ede839e36687a4d767aa45059059))
+* **deps:** update dependency @hookform/resolvers to v7.0.26 ([#227](https://github.com/edge33/sibarifly-dashboard/issues/227)) ([8ccc1ec](https://github.com/edge33/sibarifly-dashboard/commit/8ccc1ec75fbb63847e2981bc20012b6520869f72))
+* **deps:** update dependency axios to v1.23.0 ([#232](https://github.com/edge33/sibarifly-dashboard/issues/232)) ([f1b3431](https://github.com/edge33/sibarifly-dashboard/commit/f1b3431ee1695d502495008c0699535c4df2b1fc))
+* **deps:** update dependency react-hook-form to v7.94.0 ([#219](https://github.com/edge33/sibarifly-dashboard/issues/219)) ([c30380c](https://github.com/edge33/sibarifly-dashboard/commit/c30380c5928d78ad577542241f07b2a575672901))
+* **deps:** update node.js to 9333048 ([#221](https://github.com/edge33/sibarifly-dashboard/issues/221)) ([4fbb32e](https://github.com/edge33/sibarifly-dashboard/commit/4fbb32ed43ce86aef795600e1a37c0d8d6ac0333))
+* **deps:** update node.js to a74d637 ([#223](https://github.com/edge33/sibarifly-dashboard/issues/223)) ([912fa2a](https://github.com/edge33/sibarifly-dashboard/commit/912fa2a937d721a21173de05c79da33817b363ee))
+* **deps:** update node.js to v26.15.1 ([#214](https://github.com/edge33/sibarifly-dashboard/issues/214)) ([beffcef](https://github.com/edge33/sibarifly-dashboard/commit/beffcef0b1cb7439158c144834b5eb1e50ce0609))
+
 ## [1.4.5](https://github.com/edge33/sibarifly-dashboard/compare/v1.4.4...v1.4.5) (2026-12-18)
 
 
