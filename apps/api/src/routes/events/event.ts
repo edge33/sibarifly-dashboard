@@ -22,9 +22,9 @@ export default async (app: FastifyInstance) => {
     async (request, reply) => {
       const { eventId } = request.params;
 
-      let data: Awaited<ReturnType<typeof app.prisma.event.findUnique>>;
+      let data: Awaited<ReturnType<typeof app.events.find>>;
       try {
-        data = await app.prisma.event.findUnique({ where: { id: eventId } });
+        data = await app.events.find(eventId);
       } catch (error) {
         app.log.error(error);
         throw new Error('Internal server error');

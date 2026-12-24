@@ -14,38 +14,8 @@ export default async (app: FastifyInstance) => {
       }
     },
     async (request, reply) => {
-      const {
-        dateTime,
-        aircraftModel,
-        aircraftRegistration,
-        aircraftType,
-        departure,
-        destination,
-        emailAddress,
-        eventType,
-        mobilePhone,
-        paxNumber,
-        pilotInCommand,
-        firstOfficer
-      } = request.body;
-
       try {
-        const result = await app.prisma.event.create({
-          data: {
-            dateTime: new Date(dateTime),
-            eventType,
-            aircraftType,
-            aircraftRegistration,
-            aircraftModel,
-            pilotInCommand,
-            firstOfficer,
-            paxNumber,
-            departure,
-            destination,
-            emailAddress,
-            mobilePhone
-          }
-        });
+        const result = await app.events.create(request.body);
         reply.header('location', `/events/${result.id}`);
         return reply.status(201).send();
       } catch (error) {

@@ -24,7 +24,7 @@ introduce app-level lockfiles or another package manager.
 Run these commands from the root:
 
 ```sh
-pnpm prisma-generate  # Generate the API's Prisma client
+pnpm prisma-generate  # Emit the API's Prisma contract
 pnpm dev:all          # API on port 8000 and Vite on port 3000
 pnpm dev              # API only
 pnpm dev:web          # Frontend only
@@ -48,7 +48,8 @@ pnpm prisma-migrate   # Apply committed migrations to the configured database
 - Prisma config uses Node's native environment-file loading. A missing `.env`
   must remain valid for container builds and externally supplied deployment
   variables. Preserve `DIRECT_URL` preference over `DATABASE_URL`.
-- Edit `apps/api/prisma/schema.prisma` and add migrations when changing the
+- Edit `apps/api/prisma/schema.prisma` and add migrations in
+  `apps/api/migrations` when changing the
   database schema. Do not rewrite previously applied migrations or edit generated
   Prisma files. Run migrations against a disposable local database for validation.
 
@@ -56,14 +57,14 @@ pnpm prisma-migrate   # Apply committed migrations to the configured database
 
 Docker builds both apps from this workspace and serves `apps/web/dist` through
 API static files. Preserve `VITE_API_URL=/api`, workspace dependency links and
-runtime Prisma client packaging. Do not commit build output or fetch UI source
+runtime Prisma contract packaging. Do not commit build output or fetch UI source
 from the retired external repository.
 
 Run checks appropriate to the change. For API changes, use lint, typecheck and
 existing API tests; for frontend changes, use lint and `pnpm build:web`. Use the
 existing test runner for meaningful behavior checks rather than adding a test
 framework. For dependency, Prisma or Docker changes, also verify frozen install,
-client generation and the relevant container/migration behavior. Review the final
+contract generation and the relevant container/migration behavior. Review the final
 diff and report checks actually run, their results and any remaining blockers.
 
 Release Please manages the root changelog and synchronized root/API/UI versions.

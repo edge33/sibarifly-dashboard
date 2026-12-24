@@ -44,7 +44,7 @@ steps:
     dir: apps/api
     entrypoint: sh
     secretEnv: [DATABASE_URL, DIRECT_URL]
-    args: [-ec, "./node_modules/.bin/prisma migrate deploy"]
+    args: [-ec, "./node_modules/.bin/prisma db migrate"]
 
   - id: deploy
     name: gcr.io/google.com/cloudsdktool/google-cloud-cli:slim@sha256:0e38c5b514e266f1852cbb4004cfbfe4a6661ceb618bb83d98d2859d062309f9

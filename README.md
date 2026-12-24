@@ -11,7 +11,7 @@ the built frontend.
 
 ## Local development
 
-Use Node `26.13.0` (`.nvmrc`) and pnpm `12.18.0` (`package.json`). Run commands
+Use the Node version in `.nvmrc` and the pnpm version in `package.json`. Run commands
 from the repository root.
 
 ```sh
@@ -33,6 +33,37 @@ pnpm dev:all
 Open <http://localhost:3000>. The UI uses `VITE_API_URL=/api` and proxies API
 requests to port 8000. API documentation is available at
 <http://localhost:8000/docs/> in development.
+
+## Prisma 8 rollout
+
+For an **empty database**, run the local development commands above. For an
+**existing Prisma 7 database**, complete the following steps once per environment
+before its first Prisma 8 deployment. The development build runs on merge to
+main, so prepare that database before merging.
+
+1. Back up the database and apply any pending migrations from the previous
+   Prisma 7 release using that release's `pnpm prisma-migrate`.
+2. From this baseline revision, install dependencies and run `pnpm prisma-generate`.
+   Confirm the target database. The CLI prefers `DIRECT_URL` over `DATABASE_URL`
+   in the API environment. The running API uses `DATABASE_URL`.
+3. Run the following from the workspace root. Stop on schema mismatches.
+   The migration should report no operations on the signed database.
+
+```sh
+pnpm --dir apps/api exec prisma db sign --no-advance-ref
+pnpm prisma-migrate
+pnpm --dir apps/api exec prisma db verify
+```
+
+For subsequent schema changes, edit `apps/api/prisma/schema.prisma`, run
+`pnpm prisma-generate`, then run
+`pnpm --dir apps/api exec prisma migration plan --name <name>`.
+Review and commit the contract in `apps/api/src/prisma` and migration files in
+`apps/api/migrations`. The old `apps/api/prisma/migrations` SQL is historical only.
+
+Set `TEST_DATABASE_URL` to a migrated disposable PostgreSQL database to include
+the event persistence test in `pnpm test:coverage`. The test inserts two rows.
+PR checks run it against a fresh PostgreSQL service.
 
 ## Commands
 

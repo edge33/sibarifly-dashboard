@@ -23,8 +23,7 @@ WORKDIR /app/apps/api
 COPY --from=prod-deps /app/node_modules /app/node_modules
 COPY --from=prod-deps /app/apps/api/package.json ./package.json
 COPY --from=prod-deps /app/apps/api/node_modules ./node_modules
-COPY apps/api/src ./src
-COPY --from=build /app/apps/api/generated ./generated
+COPY --from=build /app/apps/api/src ./src
 COPY --from=build /app/apps/web/dist ./static/
 
 EXPOSE 8000

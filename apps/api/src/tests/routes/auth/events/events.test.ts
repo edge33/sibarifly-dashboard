@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import type { PrismaClient } from '@prisma/client/extension';
 import fastify from 'fastify';
 import events from '../../../../routes/events/events.ts';
 
@@ -34,19 +33,17 @@ const payload = [
 ];
 
 const buildInstance = (withError: boolean) => {
-  const prisma: PrismaClient = {
-    event: {
-      findMany: () => {
-        if (withError) {
-          return Promise.reject(new Error());
-        }
-        return Promise.resolve(payload);
+  const store = {
+    list: () => {
+      if (withError) {
+        return Promise.reject(new Error());
       }
+      return Promise.resolve(payload);
     }
   };
   const app = fastify();
   app.decorate('verifyJWT', () => Promise.resolve());
-  app.decorate('prisma', prisma);
+  app.decorate('events', store);
   app.register(events);
   return app;
 };
