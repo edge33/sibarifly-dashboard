@@ -7,10 +7,10 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: postgres
     volumes:
-      - db:/var/lib/postgresql/data
+      - db19:/var/lib/postgresql
     ports:
       - 5432:5432
 
 volumes:
-  db:
+  db19:
     driver: local

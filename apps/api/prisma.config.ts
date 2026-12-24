@@ -1,5 +1,6 @@
 import { loadEnvFile } from 'node:process';
-import { defineConfig } from 'prisma/config';
+import { defineConfig } from '@prisma/orm-postgres/config';
+import { definePrismaConfig } from 'prisma/config';
 
 try {
   loadEnvFile();
@@ -10,12 +11,10 @@ try {
   }
 }
 
-export default defineConfig({
-  schema: 'prisma/schema.prisma',
-  migrations: {
-    path: 'prisma/migrations'
-  },
-  datasource: {
-    url: process.env.DIRECT_URL ?? process.env.DATABASE_URL ?? ''
-  }
+export default definePrismaConfig({
+  orm: defineConfig({
+    contract: 'prisma/schema.prisma',
+    output: 'src/prisma',
+    db: { connection: process.env.DIRECT_URL ?? process.env.DATABASE_URL }
+  })
 });

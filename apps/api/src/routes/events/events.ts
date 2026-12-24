@@ -18,7 +18,7 @@ export default async (app: FastifyInstance) => {
       }
     },
     async (_request, reply) => {
-      const data = await app.prisma.event.findMany({ orderBy: { dateTime: 'desc' } });
+      const data = await app.events.list();
       return reply.send(data);
     }
   );

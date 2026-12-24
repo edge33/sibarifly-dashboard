@@ -1,40 +1,55 @@
-// This is your Prisma schema file,
-// learn more about it in the docs https://pris.ly/d/prisma-schema
+// use prisma-8
 
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
-generator client {
-  provider = "prisma-client-js"
-  output   = "../generated/client"
+capabilities {
+  conn.interactiveTransactions
+  db.checkConstraint
+  db.defaultInInsert
+  db.distinctOn
+  db.forKeyShare
+  db.forNoKeyUpdate
+  db.forShare
+  db.forUpdate
+  db.fullJoin
+  db.indexNullsOrder
+  db.insertOnConflictSkip
+  db.insertOnConflictTarget
+  db.insertOnConflictWithoutTarget
+  db.jsonAgg
+  db.jsonAggWithoutTruncation
+  db.lateral
+  db.lockNowait
+  db.lockOf
+  db.lockSkipLocked
+  db.outerReferencesInDerivedTables
+  db.returning
+  db.rightJoin
+  db.scalarList
 }
 
-datasource db {
-  provider  = "postgresql"
-}
+namespace public {
+  model Event {
+    id                   Int                           @id @default(autoincrement())
+    dateTime             DateTime(storage: timestamp)?
+    eventType            pg.enum(EventType)            @default("ARRIVAL")
+    aircraftType         pg.enum(AircraftType)         @default("GA")
+    aircraftRegistration String
+    aircraftModel        String
+    departure            String
+    destination          String
+    paxNumber            Int
+    firstOfficer         String?
+    pilotInCommand       String
+    emailAddress         String?
+    mobilePhone          String?
+  }
 
-enum EventType {
-  DEPARTURE
-  ARRIVAL
-}
+  native_enum EventType {
+    DEPARTURE = "DEPARTURE"
+    ARRIVAL = "ARRIVAL"
+  }
 
-enum AircraftType {
-  ULM
-  GA
-}
-
-model Event {
-  id                   Int          @id @default(autoincrement())
-  dateTime             DateTime?
-  eventType            EventType    @default(ARRIVAL)
-  aircraftType         AircraftType @default(GA)
-  aircraftRegistration String
-  aircraftModel        String
-  departure            String
-  destination          String
-  paxNumber            Int
-  firstOfficer         String?
-  pilotInCommand       String
-  emailAddress         String?
-  mobilePhone          String?
+  native_enum AircraftType {
+    ULM = "ULM"
+    GA = "GA"
+  }
 }

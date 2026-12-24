@@ -1,51 +1,21 @@
 import type { FastifyInstance } from 'fastify';
-import { Event, type EventType, HttpError } from '../../types/index.ts';
+import { CreateEvent, type CreateEventType, HttpError } from '../../types/index.ts';
 
 export default async (app: FastifyInstance) => {
-  app.post<{ Body: EventType }>(
+  app.post<{ Body: CreateEventType }>(
     '/',
     {
       schema: {
         tags: ['Events'],
-        body: Event,
+        body: CreateEvent,
         response: {
           '500': HttpError
         }
       }
     },
     async (request, reply) => {
-      const {
-        dateTime,
-        aircraftModel,
-        aircraftRegistration,
-        aircraftType,
-        departure,
-        destination,
-        emailAddress,
-        eventType,
-        mobilePhone,
-        paxNumber,
-        pilotInCommand,
-        firstOfficer
-      } = request.body;
-
       try {
-        const result = await app.prisma.event.create({
-          data: {
-            dateTime: new Date(dateTime),
-            eventType,
-            aircraftType,
-            aircraftRegistration,
-            aircraftModel,
-            pilotInCommand,
-            firstOfficer,
-            paxNumber,
-            departure,
-            destination,
-            emailAddress,
-            mobilePhone
-          }
-        });
+        const result = await app.events.create(request.body);
         reply.header('location', `/events/${result.id}`);
         return reply.status(201).send();
       } catch (error) {

@@ -16,7 +16,8 @@ export const Event = Type.Object({
   emailAddress: Type.Optional(Type.String())
 });
 
-export type EventType = Static<typeof Event>;
+export const CreateEvent = Type.Omit(Event, ['id'], { additionalProperties: false });
+export type CreateEventType = Static<typeof CreateEvent>;
 
 export const HttpError = Type.Object({
   statusCode: Type.Number(),

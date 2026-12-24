@@ -22,8 +22,10 @@ jobs:
           require-lockfile: true
 
       # Root scripts run application commands with apps/api as their cwd.
-      - name: Generate Prisma Client
-        run: pnpm prisma-generate
+      - name: Emit Prisma contract
+        run: |
+          pnpm prisma-generate
+          git diff --exit-code -- apps/api/src/prisma
 
       - name: Typecheck
         run: pnpm typecheck
