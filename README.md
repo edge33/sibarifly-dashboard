@@ -55,7 +55,8 @@ pnpm prisma-migrate
 pnpm --dir apps/api exec prisma db verify
 ```
 
-For subsequent schema changes, edit `apps/api/prisma/schema.prisma`, run
+For subsequent changes to the native Prisma 8 schema, edit
+`apps/api/prisma/schema.prisma`, run
 `pnpm prisma-generate`, then run
 `pnpm --dir apps/api exec prisma migration plan --name <name>`.
 Review and commit the contract in `apps/api/src/prisma` and migration files in
