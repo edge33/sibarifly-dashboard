@@ -34,6 +34,15 @@ Open <http://localhost:3000>. The UI uses `VITE_API_URL=/api` and proxies API
 requests to port 8000. API documentation is available at
 <http://localhost:8000/docs/> in development.
 
+## Local PostgreSQL volumes
+
+Both Compose files use the `db19` volume mounted at `/var/lib/postgresql`.
+An older `db` volume stays intact but Compose will start with an empty database
+on the new volume. If you need existing records, restore a logical backup from
+the previous PostgreSQL version into the empty database **before** running
+`pnpm prisma-migrate`. Follow the existing database rollout below. Keep the
+original volume until you have verified the restored records.
+
 ## Prisma 8 rollout
 
 For an **empty database**, run the local development commands above. For an
