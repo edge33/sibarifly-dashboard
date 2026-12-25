@@ -3,6 +3,13 @@
 Release Please maintains this file from Conventional Commits merged into `main`.
 Breaking changes and database deployment requirements must be described in release PRs.
 
+## [1.4.7](https://github.com/edge33/sibarifly-dashboard/compare/v1.4.6...v1.4.7) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @hookform/resolvers to v7.0.29 ([#235](https://github.com/edge33/sibarifly-dashboard/issues/235)) ([f785235](https://github.com/edge33/sibarifly-dashboard/commit/f785235ae2ac8e2103832ec0569b529c7495fe77))
+
 ## [1.4.6](https://github.com/edge33/sibarifly-dashboard/compare/v1.4.5...v1.4.6) (2026-12-24)
 
 
