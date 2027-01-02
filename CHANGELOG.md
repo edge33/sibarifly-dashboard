@@ -3,6 +3,15 @@
 Release Please maintains this file from Conventional Commits merged into `main`.
 Breaking changes and database deployment requirements must be described in release PRs.
 
+## [1.4.7](https://github.com/edge33/sibarifly-dashboard/compare/v1.4.6...v1.4.7) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @hookform/resolvers to v7.0.29 ([#235](https://github.com/edge33/sibarifly-dashboard/issues/235)) ([f785235](https://github.com/edge33/sibarifly-dashboard/commit/f785235ae2ac8e2103832ec0569b529c7495fe77))
+* **deps:** update dependency @hookform/resolvers to v7.1.2 ([#242](https://github.com/edge33/sibarifly-dashboard/issues/242)) ([323653b](https://github.com/edge33/sibarifly-dashboard/commit/323653b9cac1a4667df35c097f5ace9e6637408d))
+* **deps:** update dependency react-hook-form to v7.95.0 ([#245](https://github.com/edge33/sibarifly-dashboard/issues/245)) ([8ea1dee](https://github.com/edge33/sibarifly-dashboard/commit/8ea1dee1eb7bc847463f2007c76e689affdf3f5d))
+
 ## [1.4.6](https://github.com/edge33/sibarifly-dashboard/compare/v1.4.5...v1.4.6) (2026-12-24)
 
 
